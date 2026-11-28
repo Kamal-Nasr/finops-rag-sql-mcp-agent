@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finops-rag-agent"
+version = "1.0.0"
+description = "Production Hybrid RAG & Guardrailed Text-to-SQL Financial Data Agent with MCP, Automated Evals, and LLMOps"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Kamal Nasr" }]
+dependencies = [
+    "duckdb>=1.1.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "mcp>=1.2.0",
+    "numpy>=2.0.0",
+    "pydantic>=2.9.0",
+    "rank-bm25>=0.2.2",
+    "sqlglot>=25.0.0",
+    "streamlit>=1.40.0",
+    "uvicorn[standard]>=0.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+finops-agent = "finops_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
